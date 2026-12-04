@@ -51,3 +51,4 @@ for segment in data
     full_code = full_code * segment
 end
 full_code = split(full_code, "")
+print(find_longest_matching_substring(full_code))
