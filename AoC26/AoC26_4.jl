@@ -1,4 +1,4 @@
-data = open("in_4.txt") do f
+data = open("AoC26/inputs/in_4.txt") do f
     readlines(f)
 end
 
@@ -41,14 +41,16 @@ end
 # Part 1
 sum_of_instructs = 0
 for code in barcodes
+    global sum_of_instructs
     sum_of_instructs += find_longest_matching_substring(code)
 end
-print(sum_of_instructs)
+println(sum_of_instructs)
 
 # Part 2, remove newlines
 full_code = ""
 for segment in data
+    global full_code
     full_code = full_code * segment
 end
 full_code = split(full_code, "")
-print(find_longest_matching_substring(full_code))
+println(find_longest_matching_substring(full_code))
